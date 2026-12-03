@@ -27,6 +27,28 @@ I investigated a suspected phishing incident involving a Windows endpoint. By co
 - **Initial access:** Phishing was the leading hypothesis. I could not verify which email, if any, directly triggered execution.
 - **Possible exfiltration:** The transfer occurred after the compromise, but I could not link the destination to attacker-controlled infrastructure or confirm what data had been transferred.
 
+## Supporting evidence
+
+The screenshots below come from a simulated incident investigated as part of an academic project.
+
+### 1. Suspected phishing email
+
+![Simulated phishing email threatening account deletion within 24 hours](./suspected-phishing-email.webp)
+
+*The email impersonates Outlook support and threatens account deletion within 24 hours to pressure the recipient into clicking a download link. I examined it as a possible entry point. Its connection to the endpoint activity remained unverified.*
+
+### 2. Endpoint process tree
+
+![Windows process tree showing an executable disguised as a PDF launching cmd.exe](./process-tree.webp)
+
+*The process tree shows an executable disguised as a PDF launching `cmd.exe`. I used this evidence to trace what happened on the endpoint after the file ran.*
+
+### 3. Elastic Security alert timeline
+
+![Elastic Security alerts listed by timestamp](./elastic-alerts.webp)
+
+*I correlated alerts for malware activity, local account creation, privilege changes, and firewall disablement to reconstruct the sequence of events. A separate alert flagged possible data exfiltration. The available evidence was insufficient to confirm it.*
+
 ## Recommended response
 
 Isolate the affected endpoint, preserve relevant host and network evidence, investigate the newly created administrator account, and review outbound traffic to determine the scope and nature of the transfer.
